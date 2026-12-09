@@ -17,16 +17,14 @@
   "license": "MIT",
   "author": "RC Maples <rc@rcmaples.io>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -43,7 +41,7 @@
     "watch": "pkg-utils watch --strict"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "browserslist": [
     "extends @sanity/browserslist-config"
@@ -66,7 +64,8 @@
     "@eslint/compat": "^1.2.9",
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.27.0",
-    "@sanity/pkg-utils": "^7.2.2",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
     "@types/react": "^19.1.5",
     "@typescript-eslint/eslint-plugin": "^8.32.1",
     "@typescript-eslint/parser": "^8.32.1",
@@ -79,26 +78,40 @@
     "globals": "^16.1.0",
     "prettier": "^3.5.3",
     "prettier-plugin-packagejson": "^2.5.14",
-    "typescript": "^5.8.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "dependencies": {
     "@sanity/browserslist-config": "^1.0.5",
     "@sanity/incompatible-plugin": "^1.0.5",
-    "@sanity/plugin-kit": "^4.0.19",
-    "@sanity/ui": "^2.15.18",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sanity": "^3.89.0",
-    "styled-components": "^6.1.18"
+    "@sanity/ui": "^2.15.18"
+  },
+  "peerDependencies": {
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "overrides": {
     "prismjs": "^1.30.0",
     "esbuild": "^0.25.4",
-    "@sanity/pkg-utils": "^7.2.2"
+    "@sanity/pkg-utils": "^14.3.5"
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "eslintImports": false
+      "bannedFiles": false,
+      "eslintImports": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
     }
   }
 }
