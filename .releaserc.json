@@ -17,23 +17,6 @@
         "npmPublish": true,
         "provenance": true
       }
-    ],
-    [
-      "@semantic-release/github",
-      {
-        "verifyConditions": true
-      }
-    ],
-    [
-      "@semantic-release/git",
-      {
-        "assets": [
-          "CHANGELOG.md",
-          "package.json"
-        ],
-        "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}",
-        "verifyConditions": true
-      }
     ]
   ],
   "verifyConditions": [
