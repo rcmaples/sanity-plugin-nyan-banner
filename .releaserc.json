@@ -1,5 +1,5 @@
 {
-  "branches": ["main", { "name": "0.x", "range": "<1.0.0" }],
+  "branches": ["main"],
   "plugins": [
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
