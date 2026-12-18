@@ -32,6 +32,13 @@ export default defineConfig({
 })
 ```
 
+## Credits
+
+Thanks to [@stipsan](https://github.com/stipsan) (Cody Olsen) for
+[PR #1](https://github.com/rcmaples/sanity-plugin-nyan-banner/pull/1), which
+tested the plugin in fresh Studio v6/v7 projects and contributed the Studio v2
+stub removal and `sideEffects: false` build config.
+
 ## License
 
 [MIT](LICENSE) © RC Maples
