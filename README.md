@@ -1,6 +1,6 @@
 # sanity-plugin-nyan-banner
 
-> This is a **Sanity Studio v3** plugin.
+> This is a **Sanity Studio v7** plugin. For Sanity Studio v4, v5, or v6, install `sanity-plugin-nyan-banner@legacy`.
 
 Add some whimsy to your day
 
@@ -10,6 +10,12 @@ Add some whimsy to your day
 
 ```sh
 npm install sanity-plugin-nyan-banner
+```
+
+For Sanity Studio v4, v5, or v6:
+
+```sh
+npm install sanity-plugin-nyan-banner@legacy
 ```
 
 ## Usage
@@ -25,6 +31,13 @@ export default defineConfig({
   plugins: [..., nyanBannerPlugin()],
 })
 ```
+
+## Credits
+
+Thanks to [@stipsan](https://github.com/stipsan) (Cody Olsen) for
+[PR #1](https://github.com/rcmaples/sanity-plugin-nyan-banner/pull/1), which
+tested the plugin in fresh Studio v6/v7 projects and contributed the Studio v2
+stub removal and `sideEffects: false` build config.
 
 ## License
 
