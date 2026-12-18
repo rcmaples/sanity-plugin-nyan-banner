@@ -4,7 +4,8 @@
   "description": "A whimsical Nyan Cat to brighten your day",
   "keywords": [
     "sanity",
-    "sanity-plugin"
+    "sanity-plugin",
+    "sanity-studio-plugin"
   ],
   "homepage": "https://github.com/rcmaples/sanity-plugin-nyan-banner#readme",
   "bugs": {
@@ -17,33 +18,36 @@
   "license": "MIT",
   "author": "RC Maples <rc@rcmaples.io>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
+  },
   "files": [
     "dist",
     "sanity.json",
-    "src",
     "v2-incompatible.js"
   ],
   "scripts": {
     "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
-    "format": "prettier --write --cache --ignore-unknown .",
+    "format": "oxfmt --write .",
     "link-watch": "plugin-kit link-watch",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "prepublishOnly": "npm run build",
     "watch": "pkg-utils watch --strict"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=24.11"
   },
   "browserslist": [
     "extends @sanity/browserslist-config"
@@ -63,40 +67,40 @@
     "nodeEngine": true
   },
   "devDependencies": {
-    "@eslint/compat": "^1.2.9",
-    "@eslint/eslintrc": "^3.3.1",
-    "@eslint/js": "^9.27.0",
-    "@sanity/pkg-utils": "^7.2.2",
-    "@types/react": "^19.1.5",
-    "@typescript-eslint/eslint-plugin": "^8.32.1",
-    "@typescript-eslint/parser": "^8.32.1",
-    "eslint": "^9.27.0",
-    "eslint-config-prettier": "^10.1.5",
-    "eslint-config-sanity": "^7.1.4",
-    "eslint-plugin-prettier": "^5.4.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "globals": "^16.1.0",
-    "prettier": "^3.5.3",
-    "prettier-plugin-packagejson": "^2.5.14",
-    "typescript": "^5.8.3"
+    "@sanity/browserslist-config": "^1.0.5",
+    "@sanity/pkg-utils": "^14.3.6",
+    "@sanity/plugin-kit": "^12.1.0",
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/git": "^11.0.1",
+    "@semantic-release/github": "^12.0.11",
+    "@semantic-release/npm": "^13.2.0",
+    "@types/react": "^19.3.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "semantic-release": "^25.0.9",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "dependencies": {
-    "@sanity/browserslist-config": "^1.0.5",
     "@sanity/incompatible-plugin": "^1.0.5",
-    "@sanity/plugin-kit": "^4.0.19",
-    "@sanity/ui": "^2.15.18",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sanity": "^3.89.0",
-    "styled-components": "^6.1.18"
+    "@sanity/ui": "^2.15.18"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0-0",
+    "styled-components": "^6.7.0"
   },
   "overrides": {
     "prismjs": "^1.30.0",
-    "esbuild": "^0.25.4",
-    "@sanity/pkg-utils": "^7.2.2"
+    "esbuild": "^0.25.4"
   },
   "sanityPlugin": {
+    "studio": "v7",
     "verifyPackage": {
       "eslintImports": false
     }

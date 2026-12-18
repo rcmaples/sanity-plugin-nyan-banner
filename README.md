@@ -1,6 +1,6 @@
 # sanity-plugin-nyan-banner
 
-> This is a **Sanity Studio v3** plugin.
+> This is a **Sanity Studio v7** plugin. For Sanity Studio v4, v5, or v6, use `sanity-plugin-nyan-banner@0.x`.
 
 Add some whimsy to your day
 

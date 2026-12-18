@@ -1,4 +1,3 @@
-/* eslint-disable react/jsx-no-bind */
 import React, { FC, useState } from "react"
 
 import NyanCatStyles from "./styles"
