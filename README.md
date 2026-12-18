@@ -1,6 +1,6 @@
 # sanity-plugin-nyan-banner
 
-> This is a **Sanity Studio v4, v5, and v6** plugin. For Sanity Studio v7, use the latest `sanity-plugin-nyan-banner` (>=1.0.0).
+> This is a **Sanity Studio v4, v5, and v6** plugin. For Sanity Studio v7, use the latest `sanity-plugin-nyan-banner` (>=2.0.0).
 
 Add some whimsy to your day
 
@@ -9,7 +9,7 @@ Add some whimsy to your day
 ## Installation
 
 ```sh
-npm install sanity-plugin-nyan-banner
+npm install sanity-plugin-nyan-banner@legacy
 ```
 
 ## Usage
