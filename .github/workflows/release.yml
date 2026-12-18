@@ -54,6 +54,13 @@ jobs:
       - name: Verify provenance attestations and signatures for dependencies
         run: npm audit signatures --registry=https://registry.npmjs.com/
 
+      - name: Configure git identity
+        # semantic-release creates git notes for the release commit, which
+        # requires a committer identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Build package
         run: npm run build
 
