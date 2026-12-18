@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 0.x]
+  pull_request:
+    branches: [main, 0.x]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [24]
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+
+      - name: Ensure npm supports attestation verification
+        run: |
+          npm --version
+          npm install --global npm@11
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Verify provenance attestations and signatures for dependencies
+        run: npm audit signatures --registry=https://registry.npmjs.com/
+
+      - name: Security audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Run linting
+        run: npm run lint
+
+      - name: Run build
+        run: npm run build
