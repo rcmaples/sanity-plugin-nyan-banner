@@ -2,6 +2,8 @@
 
 > This is a **Sanity Studio v7** plugin. For Sanity Studio v4, v5, or v6, install `sanity-plugin-nyan-banner@legacy`.
 
+[![Sanity Studio v7 support](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-nyan-banner/badge.svg)](https://are-we-v7-yet.sanity.dev/package/sanity-plugin-nyan-banner)
+
 Add some whimsy to your day
 
 ![nyanNavBar](https://raw.githubusercontent.com/rcmaples/sanity-plugin-nyan-banner/refs/heads/main/assets/nyanNavBar.gif)
